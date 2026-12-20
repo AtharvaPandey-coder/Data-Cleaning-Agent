@@ -86,7 +86,23 @@ Fix the code so the problem will be solved.
 
 
         
+def run_code(state:State):
+    code=state['code']
 
+    
+    
+    
+    namespace={'np':np,'pd':pd}
+    try:
+
+        exec(code,namespace)
+        cleaned=namespace['clean'](state['df'].copy())
+        if not isinstance(cleaned,pd.DataFrame):
+            raise ValueError("clean(df) must return a pandas DataFrame")
+        return {"cleaned_df":cleaned,"error":""}
+    except Exception as e:
+        return {'cleaned_df':None,"error":f"{type(e).__name__} :{e}"}
+    
 
 
 
