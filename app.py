@@ -56,6 +56,36 @@ def profile_data(state:State):
     return {"profile":"\n".join(lines),"attempts":0,"error":""}
 
 
+# second Node -> writing code
+def write_code(state:State):
+    prompt = f"""You are a data cleaning expert.
+Write a Python function named clean(df) that takes a pandas DataFrame
+and returns a cleaned DataFrame.
+
+Data profile:
+{state['profile']}
+
+Rules:
+- Use only pd (pandas) and np (numpy). They are already imported. Do NOT import anything.
+- Remove duplicate rows.
+- Fix wrong dtypes (numbers stored as text, dates stored as text).
+- Fix inconsistent text first (for example 'ERROR' and 'UNKNOWN' should become missing values).
+- Fill missing values so NO nulls remain (numbers: median, text: 'Unknown').
+"""
+    if state['error']:
+        prompt=f"""
+your previous code
+{state['code']}
+
+and the error 
+{state['error']}
+Fix the code so the problem will be solved.
+"""
+        result=cleaningcode_llm.invoke(prompt)
+        return{"code":result.code,"attempts":state['attempts'] + 1}
+
+
+        
 
 
 
