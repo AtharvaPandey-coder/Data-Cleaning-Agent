@@ -33,6 +33,28 @@ class State(TypedDict):
     report:str
 
 
+## Profile Data
+#First st node -- For giving the overview of the column to the llm 
+def profile_data(state:State):
+    df=state['df']
+    lines=[
+        f"Shape{df.shape} of the dataframe"
+        f"Duplicated rows {int(df.duplicated().sum())}"
+        "Columns : dtype | nulls | name |unique|examples"
+    ]
+
+    for col in df.columns:
+        dtype=df[col].dtype
+        nulls=int(df[col].isnull().sum())
+        unique=df[col].nunique()
+        examples=df[col].dropna().astype(str).unique()[:5].tolist()
+
+        lines.append(
+            f"-col{col} unique {unique} ,examples{examples} , nulls {nulls} and dtype {dtype}"
+        )
+
+    return {"profile":"\n".join(lines),"attempts":0,"error":""}
+
 
 
 
