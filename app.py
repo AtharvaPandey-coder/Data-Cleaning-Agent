@@ -204,6 +204,13 @@ Describe only what the code really does. Keep each part short.
     return {"report":text}
 
 
+## Router Function
+def route_after_validation(state:State):
+    if state['error'] == '':
+        return "success"
+    if state['attempts'] >= MAX_ATTEMPTS:
+        return "give_up"
+    return "retry"
 
 
 
