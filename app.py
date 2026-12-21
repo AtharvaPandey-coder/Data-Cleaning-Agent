@@ -34,9 +34,11 @@ class State(TypedDict):
 
 
 ## Profile Data
-#First st node -- For giving the overview of the column to the llm 
-def profile_data(state:State):
-    df=state['df']
+#First node -- For giving the overview of the column to the llm
+# Update --->< Converted this into a helper function ---> so to generate summary twice
+# 1.befor cleaning and the second after cleaning 
+def make_profile(df):
+    df=df
     lines=[
         f"Shape{df.shape} of the dataframe"
         f"Duplicated rows {int(df.duplicated().sum())}"
@@ -53,7 +55,12 @@ def profile_data(state:State):
             f"-col{col} unique {unique} ,examples{examples} , nulls {nulls} and dtype {dtype}"
         )
 
-    return {"profile":"\n".join(lines),"attempts":0,"error":""}
+    return "\n".join(lines)
+
+def profile_data(state:State):
+    return {"profile":make_profile(state['df']),"attempts":0,"error":""}
+
+
 
 
 # second Node -> writing code
@@ -89,9 +96,6 @@ Fix the code so the problem will be solved.
 def run_code(state:State):
     code=state['code']
 
-    
-    
-    
     namespace={'np':np,'pd':pd}
     try:
 
@@ -107,6 +111,49 @@ class review(BaseModel):
     problems:list[str]=Field(description='Real remaining data problems. Empty list if the data is clean')
 
 review_llm=model.with_structured_output(review)
+
+
+
+def validate_data(state:State):
+
+    if state['error']:
+        return {"error":state['error']}
+
+    df=state['cleaned_df']
+    original=state['df']
+
+    if len(df) == 0:
+        return {'error':'Result has zero rows'}
+    if len(df) < 0.5 * len(original):
+        return {"error": "More than 50 % of rows were deleted, be less aggressive"}
+
+    prompt=f"""
+You are a strict data quality reviewer.
+You will see a profile of a DataFrame BEFORE cleaning and AFTER cleaning.
+
+BEFORE cleaning:
+{state['profile']}
+
+After Cleaning:
+{make_profile(df)}
+
+Compare the two and list only REAL problems that still exist in the AFTER data, for example:
+- duplicate rows or missing values still present
+- numbers or dates still stored as text
+- fake missing values like 'ERROR' or 'UNKNOWN' still present
+- inconsistent text
+- impossible values
+- columns that disappeared or were damaged by the cleaning
+- a column that lost too many unique values (over-cleaning)
+
+Do NOT list problems that were already fixed. Do not list style preferences.
+If the AFTER data is clean, return an empty list.
+
+"""
+    review=review_llm.invoke(prompt)
+    return {'error':";".join(review.problems)}
+
+
 
 
 
