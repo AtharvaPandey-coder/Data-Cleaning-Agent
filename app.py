@@ -102,7 +102,14 @@ def run_code(state:State):
         return {"cleaned_df":cleaned,"error":""}
     except Exception as e:
         return {'cleaned_df':None,"error":f"{type(e).__name__} :{e}"}
-    
+
+class review(BaseModel):
+    problems:list[str]=Field(description='Real remaining data problems. Empty list if the data is clean')
+
+review_llm=model.with_structured_output(review)
+
+
+
 
 
 
