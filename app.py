@@ -154,6 +154,13 @@ If the AFTER data is clean, return an empty list.
     return {'error':";".join(review.problems)}
 
 
+class Report(BaseModel):
+    summary:str=Field(description='two sentences on the overall result')
+    fixes=list[str]=Field(description='Real fixes applied, each naming the column. Describe only what the code does')
+    result: str = Field(description="One sentence on the data quality now")
+
+
+report_llm=model.with_structured_output(Report)
 
 
 
