@@ -164,6 +164,49 @@ report_llm=model.with_structured_output(Report)
 
 
 
+def make_reports(state:State):
+    original=state['df']
+    cleaned=state['cleaned_df']
+
+    numbers=(
+        f"Rows:{len(original)} and after cleaning -> {len(cleaned)}"
+        f"Missing values {int(original.isna().sum().sum())} and after cleaning  --> {cleaned.isna().sum().sum()}"
+        f"Duplicates value {int(original.duplicated().sum())} and after cleaning  --> {cleaned.duplicated().sum()}"
+        f"Attemnpts Needed: {state['attempts']}"
+    )
+    prompt=f"""You are a data analyst writing a short cleaning report for a non-technical reader.
+
+Exact numbers (do not change them or invent new ones):
+{numbers}
+
+Data profile BEFORE cleaning:
+{state['profile']}
+
+Data profile AFTER cleaning:
+{make_profile(cleaned)}
+
+Python code that was applied:
+{state['code']}
+
+Describe only what the code really does. Keep each part short.
+"""
+
+    r=report_llm.invoke(prompt)
+    fixes ="\n".join(f"{fix} --> " for fix in r.fixes)
+
+    text=(
+        f"**Summary**\n\n{r.summary}\n\n"
+        f"**What was fixed**\n\n{fixes}\n\n"
+        f"**Result**\n\n{r.result}\n\n"
+        f"**Numbers**\n\n{numbers}"
+    )
+
+    return {"report":text}
+
+
+
+
+
 
 
 
