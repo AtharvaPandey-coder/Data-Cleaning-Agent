@@ -110,3 +110,11 @@ streamlit run app.py
 
 The agent runs LLM-written code with Python's `exec()`. This is **not a real sandbox**. Run it only on your own machine with your own data, and never with untrusted users or files. A production version should run the generated code in an isolated environment such as a Docker container or a restricted service.
 
+## Future improvements
+
+- Run generated code in a Docker sandbox
+- Compute per-column change facts with code and pass them to the report
+- Add a human-in-the-loop approval step before the cleaned file is finalized
+- Support Excel and JSON inputs
+- Evaluate on several Kaggle datasets and track success rate and average attempts
+
