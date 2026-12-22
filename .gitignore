@@ -1,0 +1,11 @@
+# Secrets (never push this)
+.env
+
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
