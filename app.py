@@ -239,8 +239,18 @@ graph.add_conditional_edges(
 graph.add_edge('make_report',END)
 
 app=graph.compile()
-app
 
+
+################## FOR VIEWING THE GRAPH ####################
+#import os
+#png_bytes=app.get_graph().draw_mermaid_png()
+
+#with open('image.png','wb') as f:
+#    f.write(png_bytes)
+
+#import webbrowser
+#webbrowser.open(os.path.abspath('image.png'))
+#raise SystemExit
 
 
 
