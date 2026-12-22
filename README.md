@@ -100,6 +100,11 @@ streamlit run app.py
 ├── .gitignore
 └── README.md
 ```
+## Known limitations
+
+- The LLM reviewer sees a **profile** of the data (counts and 5 sample values per column), not every row, so rare problems can be missed.
+- The explanation of fixes in the report is written by the LLM from the code and the profiles, so it can occasionally be imprecise. The numbers are always exact.
+- Each attempt uses extra LLM calls, which can hit free-tier rate limits on large retry runs.
 
 ## ⚠️ Safety note
 
