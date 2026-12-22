@@ -90,3 +90,13 @@ streamlit run app.py
 2. Click **Clean my data**.
 3. Watch the agent work step by step.
 4. Download the cleaned CSV, and read the report and the code the agent wrote.
+
+## Project structure
+
+```text
+├── app.py          # the agent (LangGraph) and the Streamlit UI
+├── graph.png       # workflow diagram
+├── .env            # API key (not committed)
+├── .gitignore
+└── README.md
+```
