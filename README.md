@@ -40,3 +40,14 @@ Instead of parsing free text with regex, Gemini fills Pydantic "forms" (`Cleanin
 
 ### 3. LLM-as-a-judge validation
 A second LLM call acts as a strict data quality reviewer. It receives the profile **before** and **after** cleaning, compares them, and returns a list of real remaining problems. An empty list means the data is clean. This catches problems that are hard to hard-code, such as fake missing values (`'ERROR'`, `'UNKNOWN'`), damaged columns, or over-cleaning.
+
+### 4. Hybrid validation (deterministic guardrails + LLM judgment)
+Two exact checks run in plain code before the judge, because a summary cannot reveal them reliably:
+- the result has 0 rows
+- more than 50% of the rows were deleted
+
+### 5. Trustworthy reports
+The report numbers (rows, missing values, duplicates, attempts) are computed by code and never by the LLM. The LLM only writes the explanation, and it is told to describe only what the code really does.
+
+### 6. Safe-by-copy execution
+The generated function runs on `df.copy()`, so the original upload is never modified, and a crash becomes feedback instead of stopping the app.
