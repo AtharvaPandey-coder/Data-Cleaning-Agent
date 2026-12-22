@@ -242,16 +242,17 @@ app=graph.compile()
 
 
 ################## FOR VIEWING THE GRAPH #######################
-import os
-png_bytes=app.get_graph().draw_mermaid_png()
+#import os
+#png_bytes=app.get_graph().draw_mermaid_png()
 
-with open('image.png','wb') as f:
-    f.write(png_bytes)
+#with open('image.png','wb') as f:
+#    f.write(png_bytes)
 
-import webbrowser
-webbrowser.open(os.path.abspath('image.png'))
-raise SystemExit
+#import webbrowser
+#webbrowser.open(os.path.abspath('image.png'))
+#raise SystemExit
 
+####### USED ONCE FOR viewing THE GRAPH ONLY ############
 
 
 
