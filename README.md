@@ -30,3 +30,10 @@ START → profile_data → write_code → run_code → validate_data → router
 | `router` | Code | Decides: success, retry, or give up after `MAX_ATTEMPTS` |
 | `make_report` | Code + LLM | Code computes exact numbers; the LLM explains what was fixed |
 
+## Key techniques
+
+### 1. Self-healing retry loop (cycles in LangGraph)
+The graph is not a straight line. When validation fails, a conditional edge sends the error back to `write_code`, so the LLM sees what went wrong and fixes it. An `attempts` counter in the state stops the loop after `MAX_ATTEMPTS` so it can never run forever.
+
+### 2. Structured output with Pydantic
+Instead of parsing free text with regex, Gemini fills Pydantic "forms" (`Cleaningcode`, `Review`, `Report`). The code is read directly from `result.code`, and the report parts always exist in a fixed shape.
