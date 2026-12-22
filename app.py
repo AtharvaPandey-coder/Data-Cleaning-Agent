@@ -213,6 +213,14 @@ def route_after_validation(state:State):
     return "retry"
 
 
+#### Building the final Graph
+graph=StateGraph(State)
+graph.add_node('profile_data',profile_data)
+graph.add_node('write_code',write_code)
+graph.add_node('run_code',run_code)
+graph.add_node('validate_data',validate_data)
+graph.add_node('make_report',make_reports)
+
 
 
 
