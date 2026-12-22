@@ -59,3 +59,28 @@ The generated function runs on `df.copy()`, so the original upload is never modi
 - **Pydantic**: structured LLM output
 - **pandas / numpy**: profiling and cleaning
 - **Streamlit**: web UI
+## Setup
+
+**1. Clone the repo**
+```bash
+git clone https://github.com/<your-username>/<your-repo-name>.git
+cd <your-repo-name>
+```
+
+**2. Create a virtual environment and install dependencies**
+```bash
+python -m venv venv
+venv\Scripts\activate        # Windows
+pip install langgraph langchain-google-genai pandas numpy streamlit python-dotenv pydantic
+```
+
+**3. Add your API key.** Create a `.env` file in the project folder:
+```text
+GEMINI_API_KEY=your_key_here
+```
+Get a free key from Google AI Studio.
+
+**4. Run the app**
+```bash
+streamlit run app.py
+```
