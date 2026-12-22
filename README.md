@@ -100,3 +100,8 @@ streamlit run app.py
 ├── .gitignore
 └── README.md
 ```
+
+## ⚠️ Safety note
+
+The agent runs LLM-written code with Python's `exec()`. This is **not a real sandbox**. Run it only on your own machine with your own data, and never with untrusted users or files. A production version should run the generated code in an isolated environment such as a Docker container or a restricted service.
+
