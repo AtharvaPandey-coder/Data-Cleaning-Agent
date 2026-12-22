@@ -15,7 +15,7 @@ model=ChatGoogleGenerativeAI(model='gemini-2.5-flash',google_api_key=os.getenv('
 MAX_ATTEMPTS=5
 
 #getting the code 
-class Cleaningcode(TypedDict):
+class Cleaningcode(BaseModel):
     code:str=Field(description='Python code that defines clean(df).No imports No markdown fences')
     explaination:str=Field(description='one line or one senteces explaination like what the code does')
 
@@ -80,7 +80,7 @@ Rules:
 - Fill missing values so NO nulls remain (numbers: median, text: 'Unknown').
 """
     if state['error']:
-        prompt=f"""
+        prompt += f"""
 your previous code
 {state['code']}
 
@@ -88,8 +88,8 @@ and the error
 {state['error']}
 Fix the code so the problem will be solved.
 """
-        result=cleaningcode_llm.invoke(prompt)
-        return{"code":result.code,"attempts":state['attempts'] + 1}
+    result=cleaningcode_llm.invoke(prompt)
+    return{"code":result.code,"attempts":state['attempts'] + 1}
 
 
         
