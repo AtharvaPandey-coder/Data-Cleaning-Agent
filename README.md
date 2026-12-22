@@ -12,4 +12,13 @@ Upload a messy CSV, and the agent returns a cleaned file, the code it wrote, and
 
 Cleaning a messy dataset by hand takes hours. A single LLM call that writes cleaning code is fragile: if the code crashes or leaves the data dirty, you are stuck. This agent closes that gap. It treats every crash or quality problem as feedback and tries again.
 
+## How it works
+
+```text
+START → profile_data → write_code → run_code → validate_data → router
+                           ↑                                      │
+                           └────────────── retry ─────────────────┤
+                                                                  ├─ success → make_report → END
+                                                                  └─ give_up (max attempts) → END
+```
 
