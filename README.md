@@ -84,3 +84,9 @@ Get a free key from Google AI Studio.
 ```bash
 streamlit run app.py
 ```
+## Usage
+
+1. Upload a messy CSV (for example, a Kaggle dataset tagged "data cleaning").
+2. Click **Clean my data**.
+3. Watch the agent work step by step.
+4. Download the cleaned CSV, and read the report and the code the agent wrote.
