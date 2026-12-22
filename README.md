@@ -21,4 +21,12 @@ START → profile_data → write_code → run_code → validate_data → router
                                                                   ├─ success → make_report → END
                                                                   └─ give_up (max attempts) → END
 ```
+| Node | Type | What it does |
+|---|---|---|
+| `profile_data` | Code | Summarizes the messy data: shape, duplicates, and per-column dtype, nulls, unique count and sample values |
+| `write_code` | LLM | Gemini writes a `clean(df)` function from the profile. On a retry it also sees its previous code and the error |
+| `run_code` | Code | Executes the generated code with `exec()` on a **copy** of the data and catches any crash |
+| `validate_data` | Code + LLM | Hard checks first, then an LLM reviewer compares the before and after profiles |
+| `router` | Code | Decides: success, retry, or give up after `MAX_ATTEMPTS` |
+| `make_report` | Code + LLM | Code computes exact numbers; the LLM explains what was fixed |
 
