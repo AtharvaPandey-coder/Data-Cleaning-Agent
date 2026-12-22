@@ -51,3 +51,11 @@ The report numbers (rows, missing values, duplicates, attempts) are computed by 
 
 ### 6. Safe-by-copy execution
 The generated function runs on `df.copy()`, so the original upload is never modified, and a crash becomes feedback instead of stopping the app.
+
+## Tech stack
+
+- **LangGraph**: stateful graph with conditional edges and cycles
+- **Gemini 2.5 Flash** (`langchain-google-genai`): code writing, review and report
+- **Pydantic**: structured LLM output
+- **pandas / numpy**: profiling and cleaning
+- **Streamlit**: web UI
