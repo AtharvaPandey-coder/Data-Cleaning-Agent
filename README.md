@@ -37,3 +37,6 @@ The graph is not a straight line. When validation fails, a conditional edge send
 
 ### 2. Structured output with Pydantic
 Instead of parsing free text with regex, Gemini fills Pydantic "forms" (`Cleaningcode`, `Review`, `Report`). The code is read directly from `result.code`, and the report parts always exist in a fixed shape.
+
+### 3. LLM-as-a-judge validation
+A second LLM call acts as a strict data quality reviewer. It receives the profile **before** and **after** cleaning, compares them, and returns a list of real remaining problems. An empty list means the data is clean. This catches problems that are hard to hard-code, such as fake missing values (`'ERROR'`, `'UNKNOWN'`), damaged columns, or over-cleaning.
