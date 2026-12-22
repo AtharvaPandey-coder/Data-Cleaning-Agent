@@ -169,10 +169,10 @@ def make_reports(state:State):
     cleaned=state['cleaned_df']
 
     numbers=(
-        f"Rows:{len(original)} and after cleaning -> {len(cleaned)}"
-        f"Missing values {int(original.isna().sum().sum())} and after cleaning  --> {cleaned.isna().sum().sum()}"
-        f"Duplicates value {int(original.duplicated().sum())} and after cleaning  --> {cleaned.duplicated().sum()}"
-        f"Attemnpts Needed: {state['attempts']}"
+        f" --Rows:{len(original)} and after cleaning -> {len(cleaned)} \n"
+        f" --Missing values {int(original.isna().sum().sum())} and after cleaning  --> {cleaned.isna().sum().sum()} \n"
+        f" --Duplicates value {int(original.duplicated().sum())} and after cleaning  --> {cleaned.duplicated().sum()} \n"
+        f" --Attemnpts Needed: {state['attempts']} \n"
     )
     prompt=f"""You are a data analyst writing a short cleaning report for a non-technical reader.
 
@@ -192,7 +192,7 @@ Describe only what the code really does. Keep each part short.
 """
 
     r=report_llm.invoke(prompt)
-    fixes ="\n".join(f"{fix} --> " for fix in r.fixes)
+    fixes ="\n".join(f" - {fix} " for fix in r.fixes)
 
     text=(
         f"**Summary**\n\n{r.summary}\n\n"
