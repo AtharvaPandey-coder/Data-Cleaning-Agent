@@ -156,7 +156,7 @@ If the AFTER data is clean, return an empty list.
 
 class Report(BaseModel):
     summary:str=Field(description='two sentences on the overall result')
-    fixes=list[str]=Field(description='Real fixes applied, each naming the column. Describe only what the code does')
+    fixes:list[str]=Field(description='Real fixes applied, each naming the column. Describe only what the code does')
     result: str = Field(description="One sentence on the data quality now")
 
 
@@ -221,7 +221,25 @@ graph.add_node('run_code',run_code)
 graph.add_node('validate_data',validate_data)
 graph.add_node('make_report',make_reports)
 
+## Adding the edges
+graph.add_edge(START,'profile_data')
+graph.add_edge('profile_data','write_code')
+graph.add_edge('write_code','run_code')
+graph.add_edge('run_code','validate_data')
+graph.add_conditional_edges(
+    'validate_data',route_after_validation,
+    {
+        'success':'make_report',
+        'retry':'write_code',
+        'give_up':END
 
+    }
+
+)
+graph.add_edge('make_report',END)
+
+app=graph.compile()
+app
 
 
 
