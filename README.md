@@ -118,3 +118,6 @@ The agent runs LLM-written code with Python's `exec()`. This is **not a real san
 - Support Excel and JSON inputs
 - Evaluate on several Kaggle datasets and track success rate and average attempts
 
+## Author
+
+**Atharva Pandey**: B.Tech Computer Science student building toward an AI/ML engineering career.
