@@ -255,6 +255,28 @@ app=graph.compile()
 ####### USED ONCE FOR viewing THE GRAPH ONLY ############
 
 
+## Streamlit Ui ###############
+st.set_page_config(page_title='Data Cleaning Agent')
+st.title("Self Healing Data Cleaning Agent")
+st.write(*"Upload a messy CSV file and use this agent to get the cleaned version of the CSV")
+
+uploader=st.file_uploader("Upload a CSV",type='csv')
+
+if uploader:
+    try:
+        df=pd.read_csv(uploader)
+    except UnicodeDecodeError:
+        uploader.seek(0)
+        df=pd.read_csv(uploader,encoding='latin1')
+
+    st.subheader('Original Data')
+    st.write(f" Shape :{df.shape[0] } Rows and {df.shape[1]} columns")
+    st.dataframe(df.head(10))
+
+    
+
+
+
 
 
 
