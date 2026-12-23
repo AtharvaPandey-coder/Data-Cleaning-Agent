@@ -258,7 +258,7 @@ app=graph.compile()
 ## Streamlit Ui ###############
 st.set_page_config(page_title='Data Cleaning Agent')
 st.title("Self Healing Data Cleaning Agent")
-st.write(*"Upload a messy CSV file and use this agent to get the cleaned version of the CSV")
+st.write("Upload a messy CSV file and use this agent to get the cleaned version of the CSV")
 
 uploader=st.file_uploader("Upload a CSV",type='csv')
 
@@ -304,7 +304,7 @@ if uploader:
             st.dataframe(final['cleaned_df'].head(10))
 
             st.subheader('Code')
-            st.write(final['code'])
+            st.code(final['code'],language='python')
 
             st.download_button(
                 'Download cleaned CSV',final['cleaned_df'].to_csv(index=False).encode('utf-8'),
