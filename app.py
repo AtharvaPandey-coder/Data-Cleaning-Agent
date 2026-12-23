@@ -273,7 +273,51 @@ if uploader:
     st.write(f" Shape :{df.shape[0] } Rows and {df.shape[1]} columns")
     st.dataframe(df.head(10))
 
-    
+    if st.button('Clean my Data'):
+        start_state={
+            'df':df,
+            'cleaned_df':None,
+            'profile':'',
+            'code':'',
+            'attempts':0,
+            'error':'',
+            'report':''
+        }
+        final=dict(start_state)
+        with st.status("Agent is Thinking .....",expanded=True) as status:
+            for update in app.stream(final,stream_mode='updates'):
+                for node_name , changes in update.items():
+                    st.write(f" Finished Step {node_name}")
+                    if node_name == 'validate_data' and changes.get('error'):
+                        st.write(f"Problems Found : {changes['error']}")
+                    final.update(changes)
+            status.update(label="Agent finished", state="complete")
+
+
+        if final['error'] == '':
+            st.success(f"Data cleaned successfully in {final['attempts']} attempt(s)!")
+
+            st.subheader("Report")
+            st.write(final['report'])
+
+            st.subheader("cleaned data")
+            st.dataframe(final['cleaned_df'].head(10))
+
+            st.subheader('Code')
+            st.write(final['code'])
+
+            st.download_button(
+                'Download cleaned CSV',final['cleaned_df'].to_csv(index=False).encode('utf-8'),
+                'cleaned_data.csv','text/csv'
+            )
+        else:
+            st.error(f"Agent gave up after {final['attempts']} attempts.")
+            st.write("Last problem:")
+            st.write(final["error"])
+            st.subheader("Last code the agent wrote")
+            st.code(final["code"], language="python")
+
+
 
 
 
