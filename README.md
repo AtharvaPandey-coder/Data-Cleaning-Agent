@@ -86,11 +86,12 @@ streamlit run app.py
 ```
 ## Usage
 
-1. Upload a messy CSV (for example, a Kaggle dataset tagged "data cleaning").
-2. Click **Clean my data**.
-3. Watch the agent work step by step.
-4. Download the cleaned CSV, and read the report and the code the agent wrote.
-
+1. Run `streamlit run app.py`.
+2. Upload a messy CSV (for example, a Kaggle dataset tagged "data cleaning").
+3. Check the original data preview.
+4. Click **Clean my Data** and watch the agent work step by step.
+5. Read the report, check the cleaned data, review the code the agent wrote.
+6. Click **Download cleaned CSV**.
 ## Project structure
 
 ```text
